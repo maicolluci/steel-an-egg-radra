@@ -1,83 +1,105 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radar Steal an Egg</title>
 <style>
-body {
-  background: #080d16;
-  color: white;
-  font-family: Arial;
-  text-align: center;
-  padding: 15px;
+*{box-sizing:border-box}
+body{
+ background:#080d16;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ padding:18px;
+ margin:0;
 }
-h1 { color: #35e6a0; }
-.radar {
-  width: 280px;
-  height: 280px;
-  border: 3px solid #35e6a0;
-  border-radius: 50%;
-  margin: 25px auto;
-  background: radial-gradient(circle, #12352d, #080d16);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 20px #35e6a055;
+h1{color:#39ffad;font-size:25px}
+.sub{color:#9baabd}
+.panel{
+ background:#142131;
+ border:1px solid #294258;
+ border-radius:15px;
+ padding:16px;
+ margin:15px auto;
+ max-width:420px;
 }
-.center {
-  font-size: 55px;
+.radar{
+ width:270px;height:270px;
+ border:2px solid #39ffad;
+ border-radius:50%;
+ margin:20px auto;
+ position:relative;
+ overflow:hidden;
+ background:
+ repeating-radial-gradient(circle,transparent 0 39px,#287c66 40px 41px),
+ linear-gradient(90deg,transparent 49.5%,#287c66 50%,transparent 50.5%),
+ linear-gradient(transparent 49.5%,#287c66 50%,transparent 50.5%),
+ #09231e;
+ box-shadow:0 0 22px #39ffad55;
 }
-.panel {
-  background: #151f30;
-  padding: 15px;
-  border-radius: 12px;
-  margin: 12px 0;
+.egg{
+ position:absolute;
+ font-size:25px;
+ animation:brillo 1.5s infinite alternate;
 }
-select, button {
-  padding: 12px;
-  border-radius: 8px;
-  border: 0;
-  margin: 6px;
+.e1{top:25%;left:25%}
+.e2{top:60%;left:68%}
+.e3{top:35%;left:70%}
+@keyframes brillo{
+ from{filter:brightness(.7)}
+ to{filter:brightness(1.6)}
 }
-button {
-  background: #35e6a0;
-  font-weight: bold;
+select,button{
+ width:100%;
+ padding:13px;
+ border:0;
+ border-radius:9px;
+ margin-top:10px;
+ font-size:15px;
 }
+button{
+ background:#39ffad;
+ color:#07130f;
+ font-weight:bold;
+}
+.status{color:#ffcf5c}
+.info{color:#aebdce;font-size:13px}
 </style>
 </head>
 <body>
+
 <h1>🥚 RADAR STEAL AN EGG</h1>
-<p>Buscador de huevos especiales</p>
+<p class="sub">RADAR DE HUEVOS ESPECIALES</p>
 
 <div class="radar">
-  <div class="center">🥚</div>
+ <span class="egg e1">🥚</span>
+ <span class="egg e2">🥚</span>
+ <span class="egg e3">🥚</span>
 </div>
 
 <div class="panel">
-  <h3>Rareza mínima</h3>
-  <select id="rareza">
-    <option>Secreto</option>
-    <option>Celestial</option>
-    <option>Divino</option>
-  </select>
+ <h3>🔎 FILTRO DE RAREZA</h3>
+ <select id="rareza">
+  <option>Secreto</option>
+  <option>Celestial</option>
+  <option>Divino</option>
+ </select>
+ <h3>💰 VALOR MÍNIMO</h3>
+ <p>100 billones</p>
+ <h3>⚡ EVENTOS</h3>
+ <p>Admin Abuse</p>
+ <button onclick="iniciar()">INICIAR RADAR</button>
+ <p id="estado" class="status">Radar sin iniciar</p>
+ <p class="info">Radar visual de demostración. No está conectado a Roblox.</p>
 </div>
 
-<div class="panel">
-  <h3>Valor mínimo</h3>
-  <p>100 billones</p>
-</div>
-
-<div class="panel">
-  <h3>Eventos</h3>
-  <p>⚡ Admin Abuse</p>
-  <p>🥚 Secretos, Celestiales y Divinos</p>
-</div>
-
-<button onclick="alert('Radar visual iniciado')">
-INICIAR RADAR
-</button>
+<script>
+function iniciar(){
+ document.getElementById("estado").textContent =
+ "Radar visual iniciado. Esperando datos del juego.";
+}
+</script>
 
 </body>
 </html>
